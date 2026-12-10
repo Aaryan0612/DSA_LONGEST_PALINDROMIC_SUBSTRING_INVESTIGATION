@@ -1,0 +1,212 @@
+# Captured CLI Execution Outputs (`./build/lps`)
+# Compiler: Apple clang 21.0.0 (-std=c++17 -Wall -Wextra -Wpedantic -Werror -O2)
+
+=== Sample 1: Empty string (via stdin) ===
+$ printf "" | ./build/lps
+Algorithm         : Brute Force
+Input length      : 0
+Returned substring: ""
+Start index       : -1
+End index         : -1
+Length            : 0
+
+Algorithm         : Center Expansion
+Input length      : 0
+Returned substring: ""
+Start index       : -1
+End index         : -1
+Length            : 0
+
+Algorithm         : Dynamic Programming
+Input length      : 0
+Returned substring: ""
+Start index       : -1
+End index         : -1
+Length            : 0
+
+Algorithm         : Manacher
+Input length      : 0
+Returned substring: ""
+Start index       : -1
+End index         : -1
+Length            : 0
+
+=== Sample 2: Classic odd tie: babad ===
+$ ./build/lps --input "babad"
+Algorithm         : Brute Force
+Input length      : 5
+Returned substring: "bab"
+Start index       : 0
+End index         : 2
+Length            : 3
+
+Algorithm         : Center Expansion
+Input length      : 5
+Returned substring: "bab"
+Start index       : 0
+End index         : 2
+Length            : 3
+
+Algorithm         : Dynamic Programming
+Input length      : 5
+Returned substring: "bab"
+Start index       : 0
+End index         : 2
+Length            : 3
+
+Algorithm         : Manacher
+Input length      : 5
+Returned substring: "bab"
+Start index       : 0
+End index         : 2
+Length            : 3
+
+=== Sample 3: Classic even palindrome: cbbd ===
+$ ./build/lps --input "cbbd"
+Algorithm         : Brute Force
+Input length      : 4
+Returned substring: "bb"
+Start index       : 1
+End index         : 2
+Length            : 2
+
+Algorithm         : Center Expansion
+Input length      : 4
+Returned substring: "bb"
+Start index       : 1
+End index         : 2
+Length            : 2
+
+Algorithm         : Dynamic Programming
+Input length      : 4
+Returned substring: "bb"
+Start index       : 1
+End index         : 2
+Length            : 2
+
+Algorithm         : Manacher
+Input length      : 4
+Returned substring: "bb"
+Start index       : 1
+End index         : 2
+Length            : 2
+
+=== Sample 4: All-same repetitive: aaaaa ===
+$ ./build/lps --input "aaaaa"
+Algorithm         : Brute Force
+Input length      : 5
+Returned substring: "aaaaa"
+Start index       : 0
+End index         : 4
+Length            : 5
+
+Algorithm         : Center Expansion
+Input length      : 5
+Returned substring: "aaaaa"
+Start index       : 0
+End index         : 4
+Length            : 5
+
+Algorithm         : Dynamic Programming
+Input length      : 5
+Returned substring: "aaaaa"
+Start index       : 0
+End index         : 4
+Length            : 5
+
+Algorithm         : Manacher
+Input length      : 5
+Returned substring: "aaaaa"
+Start index       : 0
+End index         : 4
+Length            : 5
+
+=== Sample 5: Whitespace-preserving: a b a ===
+$ ./build/lps --input "a b a"
+Algorithm         : Brute Force
+Input length      : 5
+Returned substring: "a b a"
+Start index       : 0
+End index         : 4
+Length            : 5
+
+Algorithm         : Center Expansion
+Input length      : 5
+Returned substring: "a b a"
+Start index       : 0
+End index         : 4
+Length            : 5
+
+Algorithm         : Dynamic Programming
+Input length      : 5
+Returned substring: "a b a"
+Start index       : 0
+End index         : 4
+Length            : 5
+
+Algorithm         : Manacher
+Input length      : 5
+Returned substring: "a b a"
+Start index       : 0
+End index         : 4
+Length            : 5
+
+=== Sample 6: Reverse-LCS trap: abacdfgdcaba ===
+$ ./build/lps --input "abacdfgdcaba"
+Algorithm         : Brute Force
+Input length      : 12
+Returned substring: "aba"
+Start index       : 0
+End index         : 2
+Length            : 3
+
+Algorithm         : Center Expansion
+Input length      : 12
+Returned substring: "aba"
+Start index       : 0
+End index         : 2
+Length            : 3
+
+Algorithm         : Dynamic Programming
+Input length      : 12
+Returned substring: "aba"
+Start index       : 0
+End index         : 2
+Length            : 3
+
+Algorithm         : Manacher
+Input length      : 12
+Returned substring: "aba"
+Start index       : 0
+End index         : 2
+Length            : 3
+
+=== Sample 7: Case-sensitive pair: Aa ===
+$ ./build/lps --input "Aa"
+Algorithm         : Brute Force
+Input length      : 2
+Returned substring: "A"
+Start index       : 0
+End index         : 0
+Length            : 1
+
+Algorithm         : Center Expansion
+Input length      : 2
+Returned substring: "A"
+Start index       : 0
+End index         : 0
+Length            : 1
+
+Algorithm         : Dynamic Programming
+Input length      : 2
+Returned substring: "A"
+Start index       : 0
+End index         : 0
+Length            : 1
+
+Algorithm         : Manacher
+Input length      : 2
+Returned substring: "A"
+Start index       : 0
+End index         : 0
+Length            : 1
