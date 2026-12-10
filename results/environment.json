@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-09T21:27:43Z",
+  "generated_utc": "2026-12-10T08:46:30Z",
   "host": {
     "os": "Darwin",
     "os_version": "26.7.3",
@@ -53,156 +53,156 @@
       "algorithm": "baseline",
       "family": "random",
       "size": 4000,
-      "isolated_max_rss_bytes": 1441792,
-      "isolated_max_rss_mib": 1.375
+      "isolated_max_rss_bytes": 1425408,
+      "isolated_max_rss_mib": 1.3594
     },
     {
       "algorithm": "center_expansion",
       "family": "random",
       "size": 4000,
-      "isolated_max_rss_bytes": 1441792,
-      "isolated_max_rss_mib": 1.375
+      "isolated_max_rss_bytes": 1425408,
+      "isolated_max_rss_mib": 1.3594
     },
     {
       "algorithm": "dynamic_programming",
       "family": "random",
       "size": 4000,
-      "isolated_max_rss_bytes": 3637248,
-      "isolated_max_rss_mib": 3.4688
+      "isolated_max_rss_bytes": 3604480,
+      "isolated_max_rss_mib": 3.4375
     },
     {
       "algorithm": "manacher",
       "family": "random",
       "size": 4000,
-      "isolated_max_rss_bytes": 1523712,
-      "isolated_max_rss_mib": 1.4531
-    },
-    {
-      "algorithm": "baseline",
-      "family": "random",
-      "size": 8000,
-      "isolated_max_rss_bytes": 1458176,
-      "isolated_max_rss_mib": 1.3906
-    },
-    {
-      "algorithm": "dynamic_programming",
-      "family": "random",
-      "size": 8000,
-      "isolated_max_rss_bytes": 9895936,
-      "isolated_max_rss_mib": 9.4375
-    },
-    {
-      "algorithm": "manacher",
-      "family": "random",
-      "size": 8000,
-      "isolated_max_rss_bytes": 1622016,
-      "isolated_max_rss_mib": 1.5469
-    },
-    {
-      "algorithm": "baseline",
-      "family": "random",
-      "size": 16000,
-      "isolated_max_rss_bytes": 1474560,
-      "isolated_max_rss_mib": 1.4062
-    },
-    {
-      "algorithm": "center_expansion",
-      "family": "random",
-      "size": 16000,
-      "isolated_max_rss_bytes": 1474560,
-      "isolated_max_rss_mib": 1.4062
-    },
-    {
-      "algorithm": "dynamic_programming",
-      "family": "random",
-      "size": 16000,
-      "isolated_max_rss_bytes": 34799616,
-      "isolated_max_rss_mib": 33.1875
-    },
-    {
-      "algorithm": "manacher",
-      "family": "random",
-      "size": 16000,
-      "isolated_max_rss_bytes": 1769472,
-      "isolated_max_rss_mib": 1.6875
-    },
-    {
-      "algorithm": "baseline",
-      "family": "random",
-      "size": 32000,
-      "isolated_max_rss_bytes": 1474560,
-      "isolated_max_rss_mib": 1.4062
-    },
-    {
-      "algorithm": "center_expansion",
-      "family": "random",
-      "size": 32000,
       "isolated_max_rss_bytes": 1490944,
       "isolated_max_rss_mib": 1.4219
     },
     {
+      "algorithm": "baseline",
+      "family": "random",
+      "size": 8000,
+      "isolated_max_rss_bytes": 1441792,
+      "isolated_max_rss_mib": 1.375
+    },
+    {
+      "algorithm": "dynamic_programming",
+      "family": "random",
+      "size": 8000,
+      "isolated_max_rss_bytes": 9863168,
+      "isolated_max_rss_mib": 9.4062
+    },
+    {
+      "algorithm": "manacher",
+      "family": "random",
+      "size": 8000,
+      "isolated_max_rss_bytes": 1605632,
+      "isolated_max_rss_mib": 1.5312
+    },
+    {
+      "algorithm": "baseline",
+      "family": "random",
+      "size": 16000,
+      "isolated_max_rss_bytes": 1441792,
+      "isolated_max_rss_mib": 1.375
+    },
+    {
+      "algorithm": "center_expansion",
+      "family": "random",
+      "size": 16000,
+      "isolated_max_rss_bytes": 1441792,
+      "isolated_max_rss_mib": 1.375
+    },
+    {
+      "algorithm": "dynamic_programming",
+      "family": "random",
+      "size": 16000,
+      "isolated_max_rss_bytes": 34766848,
+      "isolated_max_rss_mib": 33.1562
+    },
+    {
+      "algorithm": "manacher",
+      "family": "random",
+      "size": 16000,
+      "isolated_max_rss_bytes": 1736704,
+      "isolated_max_rss_mib": 1.6562
+    },
+    {
+      "algorithm": "baseline",
+      "family": "random",
+      "size": 32000,
+      "isolated_max_rss_bytes": 1458176,
+      "isolated_max_rss_mib": 1.3906
+    },
+    {
+      "algorithm": "center_expansion",
+      "family": "random",
+      "size": 32000,
+      "isolated_max_rss_bytes": 1458176,
+      "isolated_max_rss_mib": 1.3906
+    },
+    {
       "algorithm": "manacher",
       "family": "random",
       "size": 32000,
-      "isolated_max_rss_bytes": 2031616,
-      "isolated_max_rss_mib": 1.9375
+      "isolated_max_rss_bytes": 2015232,
+      "isolated_max_rss_mib": 1.9219
     },
     {
       "algorithm": "dynamic_programming",
       "family": "random",
       "size": 32000,
-      "isolated_max_rss_bytes": 133939200,
-      "isolated_max_rss_mib": 127.7344
+      "isolated_max_rss_bytes": 133922816,
+      "isolated_max_rss_mib": 127.7188
     }
   ],
   "dp_boundary_probe": [
     {
       "size": 4000,
       "family": "random",
-      "elapsed_ms": 13.318,
+      "elapsed_ms": 6.944,
       "cumulative_process_max_rss_mb": 3.44,
       "answer_length": 5
     },
     {
       "size": 8000,
       "family": "random",
-      "elapsed_ms": 54.587,
+      "elapsed_ms": 28.397,
       "cumulative_process_max_rss_mb": 11.41,
       "answer_length": 8
     },
     {
       "size": 12000,
       "family": "random",
-      "elapsed_ms": 126.406,
+      "elapsed_ms": 63.037,
       "cumulative_process_max_rss_mb": 30.36,
       "answer_length": 6
     },
     {
       "size": 16000,
       "family": "random",
-      "elapsed_ms": 216.833,
-      "cumulative_process_max_rss_mb": 61.86,
+      "elapsed_ms": 111.416,
+      "cumulative_process_max_rss_mb": 61.84,
       "answer_length": 7
     },
     {
       "size": 20000,
       "family": "random",
-      "elapsed_ms": 358.598,
-      "cumulative_process_max_rss_mb": 114.3,
+      "elapsed_ms": 175.118,
+      "cumulative_process_max_rss_mb": 114.28,
       "answer_length": 7
     },
     {
       "size": 24000,
       "family": "random",
-      "elapsed_ms": 528.22,
-      "cumulative_process_max_rss_mb": 189.75,
+      "elapsed_ms": 260.786,
+      "cumulative_process_max_rss_mb": 189.7,
       "answer_length": 9
     },
     {
       "size": 32000,
       "family": "random",
-      "elapsed_ms": 971.126,
-      "cumulative_process_max_rss_mb": 315.5,
+      "elapsed_ms": 479.731,
+      "cumulative_process_max_rss_mb": 315.48,
       "answer_length": 7
     }
   ]
