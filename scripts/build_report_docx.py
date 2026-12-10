@@ -81,7 +81,7 @@ def build_report(out_path: str, include_benchmarks: bool) -> None:
     # ------------------------------------------------------------------
     # 1. Title Page
     # ------------------------------------------------------------------
-    doc.add_paragraph("", space_before=320, space_after=120)
+    doc.add_paragraph("", space_before=240, space_after=80)
     doc.add_title_block(
         kicker="ITM SKILLS UNIVERSITY  |  SCHOOL OF FUTURE TECH  |  DATA STRUCTURES AND ALGORITHM II",
         title="Case Study No. 73: Longest Palindromic Substring Investigation",
@@ -89,11 +89,24 @@ def build_report(out_path: str, include_benchmarks: bool) -> None:
         meta="B.Tech CSE 2025-29  |  Semester III : Sprint II  |  Date: 2026-12-10",
     )
     doc.add_paragraph(
-        "Prepared as an evidence-based algorithmic investigation comparing Brute Force O(n^3), Center Expansion O(n^2), "
-        "Bottom-Up Dynamic Programming O(n^2), and Manacher's Algorithm O(n) across random, repetitive, alternating, and palindrome-heavy inputs.",
+        [
+            TextRunSpec("Name: ", bold=True, color="800000"),
+            TextRunSpec("Aaryan Kuchekar   |   "),
+            TextRunSpec("Enrollment No.: ", bold=True, color="800000"),
+            TextRunSpec("150096725048   |   "),
+            TextRunSpec("Cohort: ", bold=True, color="800000"),
+            TextRunSpec("Demis Hassabis"),
+        ],
         align="center",
-        space_before=80,
-        space_after=160,
+        space_before=40,
+        space_after=80,
+    )
+    doc.add_paragraph(
+        "Prepared as an evidence-based algorithmic investigation comparing Brute Force O(n³), Center Expansion O(n²), "
+        "Bottom-Up Dynamic Programming O(n²), and Manacher's Algorithm O(n) across random, repetitive, alternating, and palindrome-heavy inputs.",
+        align="center",
+        space_before=60,
+        space_after=140,
     )
     doc.add_callout(
         "Companion Submission Package",
@@ -123,9 +136,9 @@ def build_report(out_path: str, include_benchmarks: bool) -> None:
     doc.add_heading(1, "2. Executive Summary")
     doc.add_paragraph(
         "This study investigates four algorithms for the Longest Palindromic Substring (LPS) problem under a deterministic, "
-        "byte-exact ASCII computational model with 0-based inclusive boundary reporting. Starting from an O(n^3) Brute Force baseline, "
-        "we evaluate three optimization strategies: Center Expansion (O(n^2) worst time, O(1) space), Bottom-Up Dynamic Programming "
-        "(O(n^2) time, O(n^2) space), and collision-safe Manacher's Algorithm (O(n) time, O(n) space)."
+        "byte-exact ASCII computational model with 0-based inclusive boundary reporting. Starting from an O(n³) Brute Force baseline, "
+        "we evaluate three optimization strategies: Center Expansion (O(n²) worst time, O(1) space), Bottom-Up Dynamic Programming "
+        "(O(n²) time, O(n²) space), and collision-safe Manacher's Algorithm (O(n) time, O(n) space)."
     )
     if bench_ready:
         doc.add_paragraph(
@@ -193,9 +206,9 @@ def build_report(out_path: str, include_benchmarks: bool) -> None:
     # 5. Algorithm Approaches & Before/After Comparison
     # ------------------------------------------------------------------
     doc.add_heading(1, "5. Algorithm Approaches and Before/After Comparison")
-    doc.add_bullet(["Algorithm 0 — Brute Force: Enumerates all n(n+1)/2 index pairs (i, j) with an inward two-pointer check (no substring copies). Simple differential oracle, but cubic O(n^3) worst case."])
-    doc.add_bullet(["Algorithm 1 — Center Expansion (After #1): Expands outward from all 2n - 1 centers (n odd + n - 1 even). Drops a full factor of n in worst-case time (O(n^2)) and runs in O(n) on random strings with O(1) space."])
-    doc.add_bullet(["Algorithm 2 — Dynamic Programming (After #2): Populates an n x n std::vector<std::vector<bool>> table bottom-up by increasing length (len = 1, 2, 3..n; j = i + len - 1). Trades O(n^2) memory for reusable O(1) subproblem queries."])
+    doc.add_bullet(["Algorithm 0 — Brute Force: Enumerates all n(n+1)/2 index pairs (i, j) with an inward two-pointer check (no substring copies). Simple differential oracle, but cubic O(n³) worst case."])
+    doc.add_bullet(["Algorithm 1 — Center Expansion (After #1): Expands outward from all 2n - 1 centers (n odd + n - 1 even). Drops a full factor of n in worst-case time (O(n²)) and runs in O(n) on random strings with O(1) space."])
+    doc.add_bullet(["Algorithm 2 — Dynamic Programming (After #2): Populates an n × n std::vector<std::vector<bool>> table bottom-up by increasing length (len = 1, 2, 3..n; j = i + len - 1). Trades O(n²) memory for reusable O(1) subproblem queries."])
     doc.add_bullet(["Algorithm 3 — Manacher's Algorithm (After #3): Encodes s into a 2n + 3 integer vector (sentinels -1, -2, -3; input bytes widened via unsigned char to 0..255) and reuses mirror radii p[2*C - i] bounded by right - i for guaranteed O(n) worst-case time."])
     maybe_add_figure(
         doc,
@@ -207,7 +220,7 @@ def build_report(out_path: str, include_benchmarks: bool) -> None:
     maybe_add_figure(
         doc,
         "results/figures/fig03_brute_vs_optimized.png",
-        "Figure 2 (Ref. Fig 3): Before vs. After scaling showing Brute Force O(n^3) divergence against optimized algorithms.",
+        "Figure 2 (Ref. Fig 3): Before vs. After scaling showing Brute Force O(n³) divergence against optimized algorithms.",
         max_w=5.7,
         max_h=2.35,
     )
@@ -217,19 +230,19 @@ def build_report(out_path: str, include_benchmarks: bool) -> None:
     # ------------------------------------------------------------------
     doc.add_heading(1, "6. Correctness and Complexity Analysis")
     doc.add_paragraph(
-        "Theoretical complexity and measured runtime are analyzed separately. Brute Force checks n(n+1)/2 substrings, reaching Theta(n^3) "
-        "comparisons (~n^3/12) on \"aaa...\" and Theta(n^2) on distinct characters. Center Expansion visits 2n - 1 centers, achieving Theta(n) "
-        "on distinct text and Theta(n^2) (~n^2/2) on all-identical text. DP always evaluates all n(n+1)/2 upper-triangular cells (Theta(n^2) best and worst) "
-        "using bit-packed Theta(n^2) heap space. Manacher bounds total inner-loop increments by the monotonic right boundary R <= 2n + 1, "
-        "proving <= 4n + 3 comparisons (Theta(n) in all cases) with Theta(n) auxiliary space. Full line-by-line code and invariants appear in VISUAL_CODE_WALKTHROUGH.pdf."
+        "Theoretical complexity and measured runtime are analyzed separately. Brute Force checks n(n+1)/2 substrings, reaching Θ(n³) "
+        "comparisons (~n³/12) on \"aaa...\" and Θ(n²) on distinct characters. Center Expansion visits 2n - 1 centers, achieving Θ(n) "
+        "on distinct text and Θ(n²) (~n²/2) on all-identical text. DP always evaluates all n(n+1)/2 upper-triangular cells (Θ(n²) best and worst) "
+        "using bit-packed Θ(n²) heap space. Manacher bounds total inner-loop increments by the monotonic right boundary R ≤ 2n + 1, "
+        "proving ≤ 4n + 3 comparisons (Θ(n) in all cases) with Θ(n) auxiliary space. Full line-by-line code and invariants appear in VISUAL_CODE_WALKTHROUGH.pdf."
     )
     doc.add_table(
         ["Algorithm", "Best Time", "Worst Time", "Aux Space", "Implementation Risk", "Primary Trade-Off"],
         [
-            ["Brute Force", "Theta(n^2)", "Theta(n^3)", "O(1)", "Very Low", "Zero setup vs. cubic blowup"],
-            ["Center Expansion", "Theta(n)", "Theta(n^2)", "O(1)", "Low", "O(1) RAM vs. repetitive worst case"],
-            ["Dynamic Programming", "Theta(n^2)", "Theta(n^2)", "Theta(n^2)", "Medium", "All-pairs table vs. quadratic RAM"],
-            ["Manacher", "Theta(n)", "Theta(n)", "Theta(n)", "High", "Optimal Theta(n) speed vs. index/sentinel complexity"],
+            ["Brute Force", "Θ(n²)", "Θ(n³)", "O(1)", "Very Low", "Zero setup vs. cubic blowup"],
+            ["Center Expansion", "Θ(n)", "Θ(n²)", "O(1)", "Low", "O(1) RAM vs. repetitive worst case"],
+            ["Dynamic Programming", "Θ(n²)", "Θ(n²)", "Θ(n²)", "Medium", "All-pairs table vs. quadratic RAM"],
+            ["Manacher", "Θ(n)", "Θ(n)", "Θ(n)", "High", "Optimal Θ(n) speed vs. index/sentinel complexity"],
         ],
         col_widths_dxa=[1800, 1150, 1150, 1150, 1450, 3246],
         font_size_half_pt=17,
@@ -347,9 +360,9 @@ def build_report(out_path: str, include_benchmarks: bool) -> None:
     # 9. Limitations & Threats to Validity
     # ------------------------------------------------------------------
     doc.add_heading(1, "9. Limitations, Scenario Analysis, and Threats to Validity")
-    doc.add_bullet(["Most Palindromic Candidates: Repetitive strings (\"aaa...\") maximize palindromic density—all n(n+1)/2 substrings are palindromes—forcing Brute Force to Theta(n^3) and Center Expansion to Theta(n^2)."])
+    doc.add_bullet(["Most Palindromic Candidates: Repetitive strings (\"aaa...\") maximize palindromic density—all n(n+1)/2 substrings are palindromes—forcing Brute Force to Θ(n³) and Center Expansion to Θ(n²)."])
     doc.add_bullet(["Tie-Policy Impact: Without deterministic earliest-start tie-breaking, Center Expansion and Manacher could still pass LeetCode yet return different indices on \"babad\"; earliest-start guarantees reproducible differential testing."])
-    doc.add_bullet(["Failure / Safeguard Cases: Center Expansion degrades to Theta(n^2) on repetitive/alternating inputs; DP hits quadratic memory and allocation overhead (n+1 heap allocations) at large n; Manacher incurs O(n) vector allocation overhead on tiny n (<50)."])
+    doc.add_bullet(["Failure / Safeguard Cases: Center Expansion degrades to Θ(n²) on repetitive/alternating inputs; DP hits quadratic memory and allocation overhead (n+1 heap allocations) at large n; Manacher incurs O(n) vector allocation overhead on tiny n (<50)."])
     doc.add_bullet(["ASCII & Memory Measurement Validity: Byte-level indexing does not split multi-byte UTF-8 graphemes cleanly. Theoretical auxiliary memory is reported separately from process RSS to avoid conflating static binary/OS overhead with algorithmic allocations."])
 
     # ------------------------------------------------------------------
