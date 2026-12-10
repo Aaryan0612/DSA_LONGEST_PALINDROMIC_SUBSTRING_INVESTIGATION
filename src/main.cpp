@@ -1,104 +1,125 @@
+// =============================================================
+//  main.cpp - command line program
+//  Usage:
+//    ./build/lps --input "babad"                 (runs all 4 algorithms)
+//    ./build/lps --algo manacher --input "cbbd"  (runs one)
+//    echo "babad" | ./build/lps                  (reads from keyboard/stdin)
+//  --algo can be: brute, center, dp, manacher, all
+// =============================================================
 #include "palindrome_algorithms.hpp"
 
+#include <chrono>
+#include <iomanip>
 #include <iostream>
 #include <string>
 #include <vector>
 
-namespace {
+using namespace std;
 
-void print_usage(const char* prog_name) {
-    std::cout << "Usage: " << prog_name
-              << " [--algo <brute|center|dp|manacher|all>] [--input <text>]\n"
-              << "\n"
-              << "Options:\n"
-              << "  --algo <name>    Algorithm to run (default: all)\n"
-              << "  --input <text>   Input string (if omitted, reads one line from stdin)\n"
-              << "  -h, --help       Show this help message\n";
+string formatOps(const string& key, const OpCounts& ops) {
+    if (key == "brute") {
+        return "substrings_examined=" + to_string(ops.substrings_examined) +
+               ", char_comparisons=" + to_string(ops.char_comparisons);
+    }
+    if (key == "center") {
+        return "centers_visited=" + to_string(ops.centers_visited) +
+               ", char_comparisons=" + to_string(ops.char_comparisons) +
+               ", successful_expansions=" + to_string(ops.successful_expansions);
+    }
+    if (key == "dp") {
+        return "valid_cells_computed=" + to_string(ops.valid_cells_computed) +
+               ", char_comparisons=" + to_string(ops.char_comparisons) +
+               ", inner_lookups=" + to_string(ops.inner_lookups);
+    }
+    return "centers_processed=" + to_string(ops.centers_processed) +
+           ", radius_comparisons=" + to_string(ops.radius_comparisons) +
+           ", successful_expansions=" + to_string(ops.successful_expansions);
 }
 
-struct AlgoEntry {
-    const char* key;
-    const char* label;
-    Answer (*fn)(const std::string&);
+struct Algorithm {
+    string key;                                      // name typed after --algo
+    string name;                                     // name printed in output
+    string timeComplexity;                           // theoretical time bound
+    string spaceComplexity;                          // theoretical auxiliary space
+    Answer (*solve)(const string&);                  // uncounted solver (timed)
+    Answer (*solveCounted)(const string&, OpCounts&); // instrumented solver
 };
 
-void print_result(const char* label, const std::string& input, const Answer& ans) {
-    const std::string sub = extract_substring(input, ans);
-    std::cout << "Algorithm         : " << label << "\n"
-              << "Input length      : " << input.size() << "\n"
-              << "Returned substring: \"" << sub << "\"\n"
-              << "Start index       : " << ans.start << "\n"
-              << "End index         : " << ans.end << "\n"
-              << "Length            : " << ans.length << "\n";
+void printResult(const Algorithm& a, const string& s, const Answer& ans,
+                 double runtimeUs, const OpCounts& ops) {
+    cout << "Algorithm         : " << a.name << "\n"
+         << "Input length      : " << s.size() << "\n"
+         << "Returned substring: \"" << extract_substring(s, ans) << "\"\n"
+         << "Start index       : " << ans.start << "\n"
+         << "End index         : " << ans.end << "\n"
+         << "Length            : " << ans.length << "\n"
+         << "Time complexity   : " << a.timeComplexity << "\n"
+         << "Auxiliary space   : " << a.spaceComplexity << "\n"
+         << fixed << setprecision(3)
+         << "Measured runtime  : " << runtimeUs << " us (" << (runtimeUs / 1000.0) << " ms)\n"
+         << "Operation counts  : " << formatOps(a.key, ops) << "\n";
 }
 
-} // namespace
+void printUsage(const string& prog) {
+    cout << "Usage: " << prog << " [--algo brute|center|dp|manacher|all] [--input text]\n"
+         << "If --input is missing, one line is read from stdin.\n";
+}
 
 int main(int argc, char* argv[]) {
-    std::string algo = "all";
-    bool has_input = false;
-    std::string input;
+    string algo = "all";
+    string input;
+    bool hasInput = false;
 
-    for (int i = 1; i < argc; ++i) {
-        const std::string arg = argv[i];
+    // ---- 1. read command line arguments ----
+    for (int i = 1; i < argc; i++) {
+        string arg = argv[i];
         if (arg == "-h" || arg == "--help") {
-            print_usage(argv[0]);
+            printUsage(argv[0]);
             return 0;
-        }
-        if (arg == "--algo") {
-            if (i + 1 >= argc) {
-                std::cerr << "Error: --algo requires a value.\n";
-                return 1;
-            }
+        } else if (arg == "--algo" && i + 1 < argc) {
             algo = argv[++i];
-        } else if (arg == "--input") {
-            if (i + 1 >= argc) {
-                std::cerr << "Error: --input requires a value.\n";
-                return 1;
-            }
+        } else if (arg == "--input" && i + 1 < argc) {
             input = argv[++i];
-            has_input = true;
+            hasInput = true;
         } else {
-            std::cerr << "Error: unknown argument '" << arg << "'.\n";
-            print_usage(argv[0]);
+            cerr << "Error: bad or incomplete argument '" << arg << "'.\n";
+            printUsage(argv[0]);
             return 1;
         }
     }
 
-    if (!has_input) {
-        if (!std::getline(std::cin, input)) {
-            // Treat immediate EOF (empty stdin) as empty string "".
-            input.clear();
-        }
-    }
+    // ---- 2. no --input given? read one line (empty stdin = empty string) ----
+    if (!hasInput && !getline(cin, input)) input = "";
 
-    const std::vector<AlgoEntry> algos = {
-        {"brute", "Brute Force", brute_force},
-        {"center", "Center Expansion", center_expansion},
-        {"dp", "Dynamic Programming", dynamic_programming},
-        {"manacher", "Manacher", manacher},
+    // ---- 3. run the chosen algorithm(s) ----
+    vector<Algorithm> algorithms = {
+        {"brute",    "Brute Force",         "O(n^3)",            "O(1)",   brute_force,         brute_force_counted},
+        {"center",   "Center Expansion",    "O(n^2) worst case", "O(1)",   center_expansion,    center_expansion_counted},
+        {"dp",       "Dynamic Programming", "O(n^2)",            "O(n^2)", dynamic_programming, dynamic_programming_counted},
+        {"manacher", "Manacher",            "O(n)",              "O(n)",   manacher,            manacher_counted},
     };
 
-    if (algo == "all") {
-        for (std::size_t idx = 0; idx < algos.size(); ++idx) {
-            if (idx > 0) {
-                std::cout << "\n";
-            }
-            const Answer ans = algos[idx].fn(input);
-            print_result(algos[idx].label, input, ans);
-        }
-        return 0;
-    }
+    bool ranSomething = false;
+    for (const Algorithm& a : algorithms) {
+        if (algo == "all" || algo == a.key) {
+            if (ranSomething) cout << "\n";
+            auto t0 = chrono::steady_clock::now();
+            Answer ans = a.solve(input);
+            auto t1 = chrono::steady_clock::now();
+            double runtimeUs = chrono::duration<double, micro>(t1 - t0).count();
 
-    for (const auto& entry : algos) {
-        if (algo == entry.key) {
-            const Answer ans = entry.fn(input);
-            print_result(entry.label, input, ans);
-            return 0;
+            OpCounts ops;
+            a.solveCounted(input, ops);
+
+            printResult(a, input, ans, runtimeUs, ops);
+            ranSomething = true;
         }
     }
 
-    std::cerr << "Error: invalid --algo '" << algo
-              << "'. Expected one of: brute, center, dp, manacher, all.\n";
-    return 1;
+    if (!ranSomething) {
+        cerr << "Error: invalid --algo '" << algo
+             << "'. Use: brute, center, dp, manacher, all.\n";
+        return 1;
+    }
+    return 0;
 }
